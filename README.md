@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Game Reward Platform
+
+A Next.js-based game reward system with Phantom wallet integration for Solana blockchain. Users can connect their wallet, perform daily check-ins to earn points, and claim rewards.
+
+## Features
+
+- 🔗 **Phantom Wallet Integration**: Secure wallet connection using Solana wallet adapters
+- ⭐ **Daily Check-ins**: Earn 1 point per daily check-in
+- 🎁 **Reward System**: Claim rewards when you reach 10 points
+- 💾 **State Management**: Points and check-in data persisted locally
+- 📱 **Responsive UI**: Modern, gradient design with Tailwind CSS
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 with TypeScript
+- **Styling**: Tailwind CSS
+- **Blockchain**: Solana Web3.js
+- **Wallet**: Phantom Wallet Adapter
+- **State**: React hooks with localStorage
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- Phantom wallet browser extension
+- Basic understanding of Solana blockchain
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd game_reward_ui
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## How to Use
 
-To learn more about Next.js, take a look at the following resources:
+1. **Connect Wallet**: Click "Select Wallet" and choose Phantom
+2. **Daily Check-in**: Click the check-in button to earn 1 point (once per day)
+3. **Claim Rewards**: When you reach 10 points, claim your reward
+4. **Track Progress**: View your current points and wallet info
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout with wallet provider
+│   ├── page.tsx            # Main homepage
+│   └── globals.css         # Global styles
+├── components/
+│   ├── WalletProvider.tsx  # Solana wallet context provider
+│   ├── WalletButton.tsx    # Wallet connection button
+│   └── GameRewardUI.tsx    # Main game interface component
+```
 
-## Deploy on Vercel
+## Configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app is configured for Solana Devnet by default. To switch to Mainnet:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Open `src/components/WalletProvider.tsx`
+2. Change `WalletAdapterNetwork.Devnet` to `WalletAdapterNetwork.Mainnet`
+
+## Development Notes
+
+- **Local Storage**: User data is stored in browser localStorage for demo purposes
+- **Mock Functions**: Check-in and reward claiming use mock functions
+- **Wallet Required**: All features require Phantom wallet connection
+- **Daily Limit**: One check-in per calendar day allowed
+
+## Future Enhancements
+
+- [ ] Integrate with actual Solana program
+- [ ] Add NFT rewards
+- [ ] Implement streak bonuses
+- [ ] Add leaderboard system
+- [ ] Backend API integration
+- [ ] Multiple wallet support
+
+## Dependencies
+
+- `@solana/web3.js` - Solana blockchain interaction
+- `@solana/wallet-adapter-*` - Wallet connection and UI components
+- `next` - React framework
+- `tailwindcss` - CSS framework
+- `typescript` - Type safety
+
+## License
+
+MIT License - see LICENSE file for details
